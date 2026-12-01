@@ -83,7 +83,7 @@ Website: https://localstash.vercel.app
 | **Marquee promo tile** (1400×560) | `promo/promo-marquee-1400x560.png` |
 | **Official URL** | Leave as "None" (needs domain verification in Google Search Console; optional) |
 | **Homepage URL** | `https://localstash.vercel.app` |
-| **Support URL** | Your public GitHub repo's issues page, e.g. `https://github.com/YOUR-USERNAME/local-stash/issues`, or a `mailto:` address |
+| **Support URL** | `https://github.com/samarulrajt/localstash/issues` |
 | **Mature content** | **No** |
 
 All images are 24-bit PNG with no transparency, at the exact sizes the store requires.

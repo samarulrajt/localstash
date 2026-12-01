@@ -39,7 +39,7 @@ Copy ready for the Chrome Web Store, Product Hunt, Reddit and Hacker News. Repla
 > • Instant search and #tags · thumbnails · previews for images, PDF, video, audio and text
 > • Keyboard first: / to search, ↑↓ Enter, Space to preview
 >
-> **Open source.** Read every line: `https://github.com/YOUR-USERNAME/local-stash`
+> **Open source.** Read every line: https://github.com/samarulrajt/localstash
 > Privacy policy: `https://localstash.vercel.app/privacy.html`
 
 **Single purpose (store form):** Save files, links and notes locally and retrieve them later, on the computer or on the user's own phone.
@@ -95,11 +95,11 @@ Read each sub's self-promotion rules first. Post as a maker, reply to every comm
 >
 > I made a browser extension + phone web app that does it directly: the computer shows a QR code with a random 256-bit key, both devices exchange an AES-GCM-encrypted WebRTC handshake via an ntfy relay (relay only sees ciphertext, messages not cached), then files go over a direct DTLS connection on your LAN. No accounts, no analytics, open source.
 >
-> Where I'd love critique: the relay still sees IPs and timing, and STUN (Google's by default, can be turned off) sees your IP. Is that an acceptable trade-off, and what would you change? `https://github.com/YOUR-USERNAME/local-stash`
+> Where I'd love critique: the relay still sees IPs and timing, and STUN (Google's by default, can be turned off) sees your IP. Is that an acceptable trade-off, and what would you change? https://github.com/samarulrajt/localstash
 
 ### r/selfhosted
 **Title:** Local Stash: browser stash + phone sync that runs on your own ntfy, STUN and TURN
-> Files, links and notes in a Chrome side panel, stored locally and optionally mirrored to a real folder (which you can Syncthing wherever). Phone sync is P2P WebRTC; signaling goes through any ntfy-compatible server, so point it at yours, add your own coturn for STUN/TURN, and host the static phone app anywhere. Guide: https://localstash.vercel.app/self-hosting.html `https://github.com/YOUR-USERNAME/local-stash`
+> Files, links and notes in a Chrome side panel, stored locally and optionally mirrored to a real folder (which you can Syncthing wherever). Phone sync is P2P WebRTC; signaling goes through any ntfy-compatible server, so point it at yours, add your own coturn for STUN/TURN, and host the static phone app anywhere. Guide: https://localstash.vercel.app/self-hosting.html https://github.com/samarulrajt/localstash
 
 ### r/chrome_extensions / r/SideProject
 **Title:** I made a Chrome extension that stashes files & links locally and syncs to your phone over Wi-Fi (no cloud)
@@ -111,7 +111,7 @@ Read each sub's self-promotion rules first. Post as a maker, reply to every comm
 
 **Title:** Show HN: Local Stash: files and links in your browser, synced to your phone P2P
 
-> Chrome extension + PWA. Stash lives in IndexedDB (optionally mirrored to a folder via the File System Access API). Phone pairing is a QR code carrying a room id and a 256-bit key; the WebRTC offer/answer/ICE is AES-GCM-encrypted and relayed through ntfy (configurable); data flows over an RTCDataChannel with chunking and backpressure. The host runs in an offscreen document so the phone can connect while the panel is closed. No build step, about 1.5k lines of vanilla JS. `https://github.com/YOUR-USERNAME/local-stash`
+> Chrome extension + PWA. Stash lives in IndexedDB (optionally mirrored to a folder via the File System Access API). Phone pairing is a QR code carrying a room id and a 256-bit key; the WebRTC offer/answer/ICE is AES-GCM-encrypted and relayed through ntfy (configurable); data flows over an RTCDataChannel with chunking and backpressure. The host runs in an offscreen document so the phone can connect while the panel is closed. No build step, about 1.5k lines of vanilla JS. https://github.com/samarulrajt/localstash
 
 ---
 
