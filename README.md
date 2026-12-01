@@ -2,6 +2,10 @@
 
 **Your files and links, on your devices. Not the cloud.**
 
+[**Add to Chrome**](https://chromewebstore.google.com/detail/local-stash-files-links-n/mgffhhfjepoeblcmdhdjooibelaolakn) · [Website](https://localstash.vercel.app)
+
+![Drop a file into Local Stash, scan the QR code, and it's on your phone](publish-kit/promo/demo.gif)
+
 A Chrome extension (side panel) for stashing files, links and notes. It also includes a phone web app that connects directly over Wi-Fi, and an optional mirror to a real folder. No account, no server storing your data, no analytics.
 
 ```
