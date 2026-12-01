@@ -1,4 +1,4 @@
-# Local Stash v2.1.0: start here
+# Local Stash v2.1.2: start here
 
 This is the **final version**. Delete any older Local Stash zips or folders you have.
 

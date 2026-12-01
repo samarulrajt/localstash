@@ -52,6 +52,18 @@ Both devices need to be on the same Wi-Fi (other networks often work too, but no
 4. Privacy policy URL: `https://<your-username>.github.io/local-stash/privacy.html`.
 5. Make screenshots at 1280×800. The panel opened in a tab (the ⤢ button) looks best.
 
+## Releases
+
+Push a version tag that matches `extension/manifest.json`, and `.github/workflows/release.yml` creates a GitHub release with notes from your commits and the store-ready zip attached:
+
+```
+git tag v2.2.0 && git push origin v2.2.0
+```
+
+## Website pages
+
+`docs/pages/*.md` are search-friendly guide pages. Run `node scripts/docs.cjs` (also run by `build.sh`) to render them into `site/` with `sitemap.xml` and `robots.txt`, then redeploy.
+
 ## Features
 
 - **Stash:** save tab (Alt+Shift+S), drag & drop, paste (screenshots too), right-click page / link / image / text, notes

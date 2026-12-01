@@ -464,6 +464,7 @@ function paintSync() {
   el.className = 'status' + (s.peers.length ? ' ok' : s.state === 'error' ? ' bad' : '');
   $('#peerList').innerHTML = s.peers.map(p => `<li>${esc(p.device)}, since ${fmtTime(p.since)}</li>`).join('');
   $('#phoneDot').className = 'dot ' + (s.peers.length ? 'ok' : s.state === 'error' ? 'bad' : s.state === 'off' ? '' : 'wait');
+  if (s.peers.length) getKV('rate').then(r => { if (!r?.paired) setKV('rate', { ...r, paired: true }).then(() => maybeAskForReview()); });
 }
 $('#syncOn').onclick = async () => {
   const c = await syncCfg();
@@ -566,6 +567,34 @@ function fmtTime(t) { return new Date(t).toLocaleTimeString(undefined, { hour: '
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2000); }
 
 // =====================================================================
+// REVIEW PROMPT: asked once someone clearly gets value (10+ items or a
+// phone paired, and 3+ days since first use). "Not now" waits 3 weeks;
+// after two "not now"s, or a click on "Leave a review", it never shows again.
+// Stored locally like everything else; nothing is sent anywhere.
+// =====================================================================
+const REVIEW_URL = 'https://chromewebstore.google.com/detail/local-stash-files-links-n/mgffhhfjepoeblcmdhdjooibelaolakn/reviews';
+const DAY = 864e5;
+async function maybeAskForReview(total) {
+  const now = Date.now();
+  let r = await getKV('rate');
+  if (!r?.firstSeen) { r = { ...r, firstSeen: now }; await setKV('rate', r); }
+  if (r.done || (r.snoozeUntil && now < r.snoozeUntil) || now - r.firstSeen < 3 * DAY) return;
+  total ??= (await allItems()).length;
+  if (total >= 10 || r.paired) $('#rateBanner').classList.remove('hidden');
+}
+$('#rateYes').onclick = async () => {
+  chrome.tabs.create({ url: REVIEW_URL });
+  await setKV('rate', { ...(await getKV('rate')), done: true });
+  $('#rateBanner').classList.add('hidden');
+};
+$('#rateLater').onclick = async () => {
+  const r = await getKV('rate') || {};
+  const later = (r.later || 0) + 1;
+  await setKV('rate', { ...r, later, done: later >= 2, snoozeUntil: Date.now() + 21 * DAY });
+  $('#rateBanner').classList.add('hidden');
+};
+
+// =====================================================================
 // START
 // =====================================================================
 (async () => {
@@ -575,4 +604,5 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.ad
   const c = await syncCfg();
   if (c.on) { syncStatus = { state: 'starting', peers: [] }; paintSync(); chrome.runtime.sendMessage({ type: 'sync-ping' }).catch(() => {}); }
   if (location.hash === '#folder') toggleSheet('folder', true);
+  maybeAskForReview().catch(() => {});
 })();

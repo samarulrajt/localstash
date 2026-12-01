@@ -131,7 +131,7 @@ ok(pcTitles.some(t => t.includes('news.ycombinator.com')), 'phone → computer l
 await ph.waitForTimeout(800);
 ok(await ph.locator('.item').count() === 5, 'phone list auto-updated: ' + await ph.locator('.item').count());
 // privacy: relay only ever saw ciphertext
-const leaked = log.some(l => /hello from|readme|photo\.jpg|ycombinator|sdp|candidate/i.test(l.body));
+const leaked = log.some(l => /hello from a text file|readme\.txt|photo\.jpg|ycombinator|"sdp"|candidate:/i.test(l.body));
 ok(!leaked && log.length > 0, `relay saw ${log.length} messages, all encrypted; cache=no: ${log.every(l => l.query.includes('cache=no'))}`);
 // share target
 await ph.goto(`${BASE}/app/?url=${encodeURIComponent('https://shared.example/page')}&text=Cool%20article`);

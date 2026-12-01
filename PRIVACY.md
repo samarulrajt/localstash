@@ -38,7 +38,7 @@ Local Stash works fully offline. It only connects to the network in these cases,
 
 | Permission | Why |
 |---|---|
-| `storage`, `unlimitedStorage` | Keep your stash on your computer, including large files |
+| `unlimitedStorage` | Keep your stash on your computer (in the browser's IndexedDB), including large files |
 | `sidePanel` | Show the stash beside the page |
 | `contextMenus` | Right-click → "Stash this page / link / image / text" |
 | `tabs`, `activeTab` | Read the title and address of the tab you choose to save, and take its thumbnail |

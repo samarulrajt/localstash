@@ -101,8 +101,7 @@ Local Stash lets users save files, links and notes on their own computer and ret
 
 | Permission | Paste this |
 |---|---|
-| `storage` | Stores the user's settings and their stashed links and notes locally on their computer. |
-| `unlimitedStorage` | Users stash files such as photos, PDFs and archives, which can exceed the default storage quota. All data stays on the user's computer. |
+| `unlimitedStorage` | The extension stores the user's stashed files, links, notes and settings in IndexedDB on the user's computer. Users stash their own photos, PDFs, videos and archives, which can exceed the default IndexedDB quota, and without this permission Chrome may evict the data when disk space is low. Nothing is sent to the developer. |
 | `sidePanel` | The extension's main interface is a side panel showing the user's stash next to the page they are viewing. |
 | `contextMenus` | Adds right-click actions: "Stash this page", "Stash this link", "Stash this image" and "Stash selected text as a note". |
 | `tabs` | Reads the title and address of the tab the user chooses to save, so saved links have a readable title. |

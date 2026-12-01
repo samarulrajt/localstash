@@ -71,6 +71,7 @@ button.icon:hover, button.icon[aria-pressed="true"] { background: var(--grape-so
 
 .banner { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 8px 8px 8px 12px; margin-bottom: 12px;
   background: var(--lemon-soft); border: 1px solid var(--lemon); border-radius: var(--radius-m); font-size: 12px; }
+.banner.rate .row { flex-shrink: 0; }
 .warn { background: var(--lemon-soft); border: 1px solid var(--lemon); padding: 8px 10px; border-radius: var(--radius-s); font-size: 12px; margin-bottom: 10px; }
 
 /* ---------- sheets ---------- */

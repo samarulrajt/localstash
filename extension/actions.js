@@ -17,6 +17,13 @@ export async function saveText(text, extra = {}) {
   text = (text || '').trim();
   if (!text) return null;
   if (isUrl(text)) return saveLink({ url: text, ...extra });
+  // A list of links, one per line (e.g. a column copied from a Pocket export): save each as a link.
+  const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  if (lines.length > 1 && lines.every(isUrl)) {
+    let last;
+    for (const url of lines) last = await saveLink({ url, ...extra });
+    return last;
+  }
   return addItem({ type: 'note', title: text.split('\n')[0].slice(0, 80), text, ...extra });
 }
 

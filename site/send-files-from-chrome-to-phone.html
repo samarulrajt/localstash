@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Send files from Chrome to your phone without the cloud · Local Stash</title>
+<meta name="description" content="Move files, photos and links from Chrome on your computer to your phone over your own Wi-Fi. No email, no upload, no account."><meta property="og:title" content="Send files from Chrome to your phone without the cloud"><meta property="og:description" content="Move files, photos and links from Chrome on your computer to your phone over your own Wi-Fi. No email, no upload, no account.">
+<link rel="canonical" href="https://localstash.vercel.app/send-files-from-chrome-to-phone.html"><link rel="icon" href="favicon.png"><link rel="stylesheet" href="site.css"></head><body>
+<div class="wrap"><nav class="nav"><a class="brand" href="./"><img src="favicon.png" alt="">Local Stash</a>
+<div class="links"><a href="./#how">How it works</a><a href="self-hosting.html">Self-host</a><a href="privacy.html">Privacy</a></div></nav></div>
+<main class="doc"><h1>Send files from Chrome to your phone without the cloud</h1>
+<p>The usual ways to get a file from your computer to your phone all go through someone else's server: emailing it to yourself, a chat app, or a cloud drive. Each one leaves a copy of your file somewhere you don't control, and most need an account.</p>
+<p>Local Stash sends it directly. Your computer and phone connect to each other over your Wi-Fi, and the file goes straight from one to the other.</p>
+<h2>How to do it</h2>
+<ol>
+<li>Install <a href="https://chromewebstore.google.com/detail/local-stash-files-links-n/mgffhhfjepoeblcmdhdjooibelaolakn">Local Stash from the Chrome Web Store</a>. It's free.</li>
+<li>Drop the file into the yellow pocket in the side panel, or press Ctrl+V to paste a screenshot.</li>
+<li>Tap the phone icon in the panel. A QR code appears.</li>
+<li>Scan the code with your phone's camera. Your stash opens in the phone's browser.</li>
+<li>Tap the file to download it to your phone.</li>
+</ol>
+<p>The next time, the phone remembers the pairing: open the page again and your stash is there. To send something the other way, tap <strong>Choose photos or files</strong> on the phone, and it lands in the panel on your computer.</p>
+<h2>Why it's private</h2>
+<ul>
+<li>The QR code holds a random 256-bit key that exists only on your two devices.</li>
+<li>The devices find each other with a short handshake through a relay, encrypted with that key. The relay can't read it and doesn't store it.</li>
+<li>The file itself travels over a direct, encrypted connection between the devices. It never passes through any server.</li>
+</ul>
+<p>Read the full <a href="privacy.html">privacy policy</a>, or run every part on your own servers with the <a href="self-hosting.html">self-hosting guide</a>.</p>
+<h2>Good to know</h2>
+<ul>
+<li>Both devices work best on the same Wi-Fi network. Office and guest networks sometimes block direct connections; a TURN server fixes that.</li>
+<li>Chrome needs to be open on the computer. The side panel can be closed.</li>
+<li>It works with Android and iPhone, in the phone's normal browser. No app store needed.</li>
+</ul>
+<div class="cta-pocket"><p><b>Local Stash is free, with no account.</b> Files, links and notes in Chrome, on your phone in one scan.</p><a class="btn ink" href="https://chromewebstore.google.com/detail/local-stash-files-links-n/mgffhhfjepoeblcmdhdjooibelaolakn" target="_blank" rel="noopener">Add to Chrome</a></div></main>
+<div class="wrap"><footer><span>Local Stash, made by an independent developer.</span><span><a href="privacy.html">Privacy</a><a href="self-hosting.html">Self-hosting</a><a href="app/">Phone app</a></span></footer></div></body></html>

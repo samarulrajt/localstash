@@ -13,7 +13,7 @@ Tick these off in order.
 - [ ] Developer account created, $5 paid, contact email verified
 - [ ] Uploaded `dist/local-stash-extension.zip`
 - [ ] Store listing: description, category, 5 screenshots, 2 promo tiles, homepage and support URLs
-- [ ] Privacy tab: single purpose, 8 permission justifications + host permission, remote code "No", no data collected, 3 certifications, privacy policy URL
+- [ ] Privacy tab: single purpose, 7 permission justifications + host permission, remote code "No", no data collected, 3 certifications, privacy policy URL
 - [ ] Distribution: free, public, all regions
 - [ ] Submitted for review
 

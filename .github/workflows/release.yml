@@ -1,0 +1,50 @@
+# Creates a GitHub release with notes and the store-ready zip whenever you push a version tag.
+#   git tag v2.2.0 && git push origin v2.2.0
+# The tag must match "version" in extension/manifest.json, or the run stops with an error.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+
+      - name: Check the tag matches manifest.json
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          MANIFEST=$(node -p "require('./extension/manifest.json').version")
+          if [ "$TAG" != "$MANIFEST" ]; then
+            echo "::error::Tag v$TAG does not match manifest version $MANIFEST"; exit 1
+          fi
+
+      - name: Build the extension zip
+        run: |
+          cp extension/lib/p2p.js site/app/p2p.js
+          cp extension/icons.js site/app/icons.js
+          mkdir -p dist
+          (cd extension && zip -rq "../dist/local-stash-${GITHUB_REF_NAME}.zip" . -x '.*')
+
+      - name: Write release notes from commits since the last tag
+        run: |
+          PREV=$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)
+          RANGE=${PREV:+$PREV..}${GITHUB_REF_NAME}
+          {
+            echo "## What's new"
+            echo
+            git log --pretty='- %s' --no-merges $RANGE | grep -viE '^- (merge|wip|chore)' || echo "- Maintenance release"
+            echo
+            echo "**Install:** [Chrome Web Store](https://chromewebstore.google.com/detail/local-stash-files-links-n/mgffhhfjepoeblcmdhdjooibelaolakn)"
+            echo
+            echo "The attached zip is the same package uploaded to the store. To load it by hand: unzip, open chrome://extensions, turn on Developer mode, click Load unpacked."
+          } > notes.md
+          cat notes.md
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "dist/local-stash-${GITHUB_REF_NAME}.zip" --title "Local Stash ${GITHUB_REF_NAME}" --notes-file notes.md
