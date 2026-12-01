@@ -1,0 +1,132 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Self-hosting · Local Stash</title><link rel="icon" href="favicon.png"><link rel="stylesheet" href="site.css"></head><body>
+<div class="wrap"><nav class="nav"><a class="brand" href="./"><img src="favicon.png" alt="">Local Stash</a>
+<div class="links"><a href="./#how">How it works</a><a href="self-hosting.html">Self-host</a><a href="privacy.html">Privacy</a></div></nav></div>
+<main class="doc"><h1>Self-hosting Local Stash phone sync</h1>
+<p>Phone sync works out of the box with the default servers. This guide is for people who want <strong>no third-party server involved at all</strong>.</p>
+<p>Phone sync touches up to four servers. You can replace any of them:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Default</th>
+<th>What it sees</th>
+<th>Replace it when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Phone app</strong>: the web page the QR code opens</td>
+<td><code>localstash.vercel.app/app/</code></td>
+<td>That your phone loaded the page</td>
+<td>You want to serve the app yourself</td>
+</tr>
+<tr>
+<td><strong>Handshake relay</strong>: introduces the two devices</td>
+<td><code>ntfy.sh</code></td>
+<td>Encrypted messages it can't read, plus your IP address and timing</td>
+<td>You don't want a public relay</td>
+</tr>
+<tr>
+<td><strong>STUN</strong>: tells each device its public address</td>
+<td><code>stun.l.google.com</code></td>
+<td>Your IP address</td>
+<td>You don't want Google to see your IP (or turn it off entirely)</td>
+</tr>
+<tr>
+<td><strong>TURN</strong> (optional): relays the encrypted connection when a direct one is blocked</td>
+<td>none</td>
+<td>Encrypted traffic it can't read</td>
+<td>Sync fails on office, school or guest Wi-Fi, or some mobile networks</td>
+</tr>
+</tbody>
+</table>
+<p>Your files never pass through the phone-app host, the relay or STUN. If you add TURN, file traffic passes through it, still end-to-end encrypted by WebRTC (DTLS).</p>
+<p>After changing anything: <strong>Local Stash panel → More → Your own server (advanced)</strong>, fill in the fields, click <strong>Save settings</strong>, then scan the new QR code on your phone. The phone picks up every setting from the QR code; there's nothing to configure on the phone itself.</p>
+<hr>
+<h2>1. Handshake relay: your own ntfy server</h2>
+<p><a href="https://ntfy.sh">ntfy</a> is a small open-source pub/sub server. Local Stash only needs plain publish and subscribe.</p>
+<pre><code class="language-bash">docker run -d --name ntfy --restart unless-stopped \
+  -p 8080:80 \
+  -e NTFY_BASE_URL=https://ntfy.example.com \
+  -e NTFY_CACHE_DURATION=0 \
+  binwiederhier/ntfy serve
+</code></pre>
+<ul>
+<li>Put it behind HTTPS (Caddy, nginx, Traefik or a Cloudflare Tunnel). Browsers require HTTPS for the phone app to talk to it.</li>
+<li><code>NTFY_CACHE_DURATION=0</code> means nothing is stored; Local Stash also asks for no caching on every message.</li>
+<li>If you enable ntfy access control, allow anonymous read and write on topics starting with <code>lstash-</code>. Topic names are random and unguessable, and the messages are encrypted anyway.</li>
+</ul>
+<p>Setting in Local Stash: <strong>Handshake relay</strong> → <code>https://ntfy.example.com</code></p>
+<h2>2. TURN (and STUN) with coturn</h2>
+<p>One coturn server can provide both STUN and TURN.</p>
+<pre><code class="language-bash">docker run -d --name coturn --restart unless-stopped --network host \
+  coturn/coturn \
+  -n --log-file=stdout \
+  --listening-port=3478 \
+  --realm=turn.example.com \
+  --external-ip=$(curl -s https://ifconfig.me) \
+  --lt-cred-mech --user=stash:CHANGE-THIS-PASSWORD \
+  --no-cli --no-tlsv1 --no-tlsv1_1 \
+  --min-port=49160 --max-port=49200
+</code></pre>
+<ul>
+<li>Open <strong>3478 (UDP and TCP)</strong> and <strong>49160–49200 (UDP)</strong> on your firewall.</li>
+<li>For networks that block everything except HTTPS, also run TURN over TLS on port 443 (<code>--tls-listening-port=443</code> with a certificate) and use <code>turns:turn.example.com:443?transport=tcp</code>.</li>
+</ul>
+<p>Settings in Local Stash:</p>
+<ul>
+<li><strong>STUN server</strong> → <code>stun:turn.example.com:3478</code>, or leave empty to turn STUN off</li>
+<li><strong>TURN server</strong> → <code>turn:turn.example.com:3478</code></li>
+<li><strong>Username</strong> → <code>stash</code>, <strong>Password</strong> → the one you set</li>
+</ul>
+<p>Note: TURN credentials travel inside the QR code so the phone can use them too. Anyone who can see your QR code can also use your TURN server, so treat the code like a password. You can always make a new one with <strong>Reset QR code</strong>.</p>
+<h2>3. Phone app: host it yourself</h2>
+<p>The phone app is a static folder: <code>site/app/</code> plus <code>site/fonts/</code>. Serve the whole <code>site</code> folder from any static host over HTTPS:</p>
+<pre><code class="language-bash"># simplest: any static server behind HTTPS
+npx serve site -l 5000
+# or copy site/ into nginx/Caddy's web root
+</code></pre>
+<p>Then set <strong>Phone app address</strong> → <code>https://your-domain.example/app/</code></p>
+<p>Requirements:</p>
+<ul>
+<li>HTTPS (localhost is fine for testing on the same computer)</li>
+<li>Serve <code>site/app/</code> and <code>site/fonts/</code> side by side, since the app loads fonts from <code>../fonts/</code></li>
+<li>Run <code>./scripts/build.sh</code> after changing extension code, so <code>site/app/p2p.js</code> and <code>site/app/icons.js</code> stay in sync</li>
+</ul>
+<h2>4. Fully offline, inside your own network</h2>
+<p>Everything can run inside your home network:</p>
+<ol>
+<li>ntfy and coturn on a home server (e.g. <code>https://stash.home.example</code>)</li>
+<li>STUN empty, TURN optional (on one LAN, devices connect directly)</li>
+<li>The phone app served from the same home server</li>
+</ol>
+<p>No packet leaves your network.</p>
+<h2>Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phone stuck on &quot;Waiting for…&quot;</td>
+<td>The relay URL is reachable from both devices over HTTPS. Open <code>https://ntfy.example.com/v1/health</code> on the phone.</td>
+</tr>
+<tr>
+<td>&quot;Could not connect directly&quot;</td>
+<td>Add a TURN server, or make sure STUN is set. Test with Google's <a href="https://webrtc.github.io/samples/src/content/peerconnection/trickle-ice/">Trickle ICE page</a>: you should see <code>relay</code> candidates for TURN.</td>
+</tr>
+<tr>
+<td>Settings changed but nothing happens</td>
+<td>Scan the new QR code. Old codes keep the old settings.</td>
+</tr>
+<tr>
+<td>Want the defaults back</td>
+<td>More → Your own server → <strong>Reset to defaults</strong>.</td>
+</tr>
+</tbody>
+</table>
+</main></body></html>

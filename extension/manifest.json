@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Local Stash: files & links, no cloud",
+  "short_name": "Local Stash",
+  "version": "2.1.0",
+  "description": "Stash files, links and notes on your own computer and phone. No cloud, no account. Your files never leave your devices.",
+  "permissions": ["storage", "unlimitedStorage", "sidePanel", "contextMenus", "tabs", "activeTab", "offscreen", "favicon"],
+  "optional_host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": {
+    "default_title": "Open Local Stash (Alt+Shift+L)",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+  },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+L" },
+      "description": "Open Local Stash"
+    },
+    "save-tab": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Stash the current tab"
+    }
+  },
+  "minimum_chrome_version": "116"
+}

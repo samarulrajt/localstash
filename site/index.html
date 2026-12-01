@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Stash: your files and links, on your devices</title>
+  <meta name="description" content="A side-panel stash for files, links and notes. Get them on your phone over your own Wi-Fi. No cloud, no account.">
+  <meta property="og:title" content="Local Stash: your files and links, on your devices">
+  <meta property="og:description" content="Stash files, links and notes in Chrome. Get them on your phone over your own Wi-Fi. No cloud, no account.">
+  <link rel="icon" href="favicon.png">
+  <link rel="preload" href="fonts/ArchivoBlack.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="./"><img src="favicon.png" alt="">Local Stash</a>
+      <div class="links"><a href="#how">How it works</a><a href="self-hosting.html">Self-host</a><a href="privacy.html">Privacy</a></div>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <h1 class="display">Stash it here. Grab it anywhere.</h1>
+        <p class="lede">A pocket in your browser for files, links and notes. Pick them up later on your computer, or on your phone over your own Wi-Fi.</p>
+        <div class="ctas">
+          <a class="btn ink" href="#" id="addToChrome">Add to Chrome, it's free</a>
+          <a class="btn ghost" href="#how">How it works</a>
+        </div>
+        <p class="fine">Works in Chrome, Edge and Brave. The phone side works in any modern phone browser.</p>
+      </div>
+      <div class="pocketshot" aria-label="Local Stash on a computer and a phone">
+        <div class="shot panel"><img src="img/panel.png" alt="The Local Stash side panel with saved files and links"></div>
+        <div class="shot phone"><img src="img/phone.png" alt="The same stash on a phone"></div>
+        <div class="pouch"><span>Your stash</span></div>
+      </div>
+    </section>
+
+    <section class="promise">
+      <h2 class="display">Your files never leave your devices.</h2>
+      <ul>
+        <li>No account and no sign-in</li>
+        <li>No server ever stores your files, links or notes</li>
+        <li>No analytics, no trackers</li>
+        <li>Open source, so anyone can check</li>
+      </ul>
+    </section>
+
+    <section class="features">
+      <div class="feature">
+        <div class="sw" style="background:var(--lemon)"><svg viewBox="0 0 24 24" fill="none" stroke="#1B1440" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.7 17a1.7 1.7 0 0 1-2.4-2.4L15 7"/></svg></div>
+        <h3>Drop anything in</h3>
+        <p>Drag files into the side panel, paste a screenshot, press Alt+Shift+S to save the tab you're on, or right-click any link, image or bit of text.</p>
+      </div>
+      <div class="feature">
+        <div class="sw" style="background:var(--grape-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="#5A3BF0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+        <h3>On your phone in one scan</h3>
+        <p>Scan a QR code with your phone's camera. Your stash shows up, files download straight to the phone, and photos go back the same way. No app store needed.</p>
+      </div>
+      <div class="feature">
+        <div class="sw" style="background:#DFF6EF"><svg viewBox="0 0 24 24" fill="none" stroke="#119675" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.5h7.5A2.5 2.5 0 0 1 21 10v7.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg></div>
+        <h3>A real folder you own</h3>
+        <p>Keep a copy as ordinary files: your files by name, notes as Markdown, links as a bookmarks file. Reinstall or move computers and everything comes back.</p>
+      </div>
+      <div class="feature">
+        <div class="sw" style="background:#E0F1FD"><svg viewBox="0 0 24 24" fill="none" stroke="#1F86CF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg></div>
+        <h3>Found in a second</h3>
+        <p>Type / to search, #tags to filter, Space to preview images, PDFs, video and text. Thumbnails and page titles fill in by themselves.</p>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <div>
+        <h2 class="display">How your phone connects, privately</h2>
+        <p>The devices only need help finding each other. After that, they talk directly.</p>
+      </div>
+      <ol class="steps">
+        <li><b>Your computer makes a secret key.</b><span>A random 256-bit key and room name that exist only inside the QR code.</span></li>
+        <li><b>Your phone scans it.</b><span>The two devices swap a short handshake through a relay, encrypted with that key. The relay can't read it and doesn't keep it.</span></li>
+        <li><b>They connect directly.</b><span>Files travel phone to computer over an encrypted WebRTC connection, and nowhere else.</span></li>
+      </ol>
+    </section>
+
+    <section class="compare">
+      <h2 class="display">How it compares</h2>
+      <table>
+        <tr><th></th><th class="us">Local Stash</th><th>Cloud read-later apps</th><th>Emailing yourself</th></tr>
+        <tr><td>Files, links and notes together</td><td class="us yes">Yes</td><td class="no">Mostly links</td><td class="yes">Yes</td></tr>
+        <tr><td>Stored only on your devices</td><td class="us yes">Yes</td><td class="no">No</td><td class="no">No</td></tr>
+        <tr><td>Works without an account</td><td class="us yes">Yes</td><td class="no">No</td><td class="no">No</td></tr>
+        <tr><td>Phone and computer</td><td class="us yes">Direct over Wi-Fi</td><td class="yes">Through their servers</td><td class="yes">Through their servers</td></tr>
+        <tr><td>Works offline</td><td class="us yes">Yes</td><td class="no">Partly</td><td class="no">No</td></tr>
+      </table>
+    </section>
+
+    <section class="selfhost">
+      <div>
+        <h2 class="display">Prefer your own servers?</h2>
+        <p>Point phone sync at your own relay, STUN and TURN servers, or run everything inside your home network.</p>
+      </div>
+      <a class="btn ghost" href="self-hosting.html">Read the self-hosting guide</a>
+    </section>
+
+    <footer>
+      <span>Local Stash, made by an independent developer.</span>
+      <span><a href="privacy.html">Privacy</a><a href="self-hosting.html">Self-hosting</a><a href="app/">Phone app</a></span>
+    </footer>
+  </div>
+</body>
+</html>

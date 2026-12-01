@@ -1,0 +1,186 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Stash</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="icons/32.png" alt=""><span>Local Stash</span></div>
+    <nav class="hbtns">
+      <button class="icon" data-sheet="phone" title="Phone sync" aria-label="Phone sync"><i data-icon="phone"></i><b id="phoneDot" class="dot"></b></button>
+      <button class="icon" data-sheet="folder" title="Save to a folder" aria-label="Save to a folder"><i data-icon="folder"></i><b id="folderDot" class="dot"></b></button>
+      <button class="icon" data-sheet="privacy" title="Privacy" aria-label="Privacy"><i data-icon="lock"></i></button>
+      <button class="icon" id="tabBtn" title="Open in a tab" aria-label="Open in a tab"><i data-icon="expand"></i></button>
+      <button class="icon" data-sheet="menu" title="More" aria-label="More"><i data-icon="more"></i></button>
+    </nav>
+  </header>
+
+  <div id="folderBanner" class="banner hidden">
+    <span>Chrome needs your OK to keep saving to your folder.</span>
+    <button id="bannerReconnect" class="btn small solid">Reconnect</button>
+  </div>
+
+  <!-- ============ sheets ============ -->
+  <section id="sheet-phone" class="sheet hidden">
+    <h2>Phone sync</h2>
+    <div id="phoneOff">
+      <p>See your stash on your phone, download files to it, and send photos and links back to this computer. Straight over your Wi-Fi, with no app store and no account.</p>
+      <button id="syncOn" class="btn solid wide">Turn on phone sync</button>
+    </div>
+    <div id="phoneOn" class="hidden">
+      <div id="appUrlWarn" class="warn hidden"></div>
+      <div class="qrwrap"><div id="qr"></div></div>
+      <p id="syncStatus" class="status"></p>
+      <ul id="peerList" class="peers"></ul>
+      <p class="hint">Scan with your phone's camera. To add another phone, scan the same code. Chrome needs to stay open on this computer.</p>
+      <div class="linkrow">
+        <a href="#" id="copyLink">Copy the link instead</a>
+        <a href="#" id="ownServer">Use your own server</a>
+      </div>
+      <div class="row center">
+        <button id="newPair" class="btn small" title="Makes a new code. Phones already paired will need to scan again.">Reset QR code</button>
+        <button id="syncOff" class="btn small danger">Turn off</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="sheet-folder" class="sheet hidden">
+    <h2>Save to a folder</h2>
+    <div id="folderNone">
+      <p>Keep a copy of everything as normal files in a folder you choose: files in <code>Files</code>, notes as Markdown, links in <code>Links.html</code>. Reinstall or switch computers, choose the folder again, and everything comes back.</p>
+      <button id="pickFolder" class="btn solid wide">Choose a folder</button>
+    </div>
+    <div id="folderPrompt" class="hidden">
+      <p>Saving to <b class="folderName"></b>. After a restart, Chrome asks once more before it can keep saving there.</p>
+      <button id="reconnectFolder" class="btn solid wide">Reconnect folder</button>
+    </div>
+    <div id="folderOk" class="hidden">
+      <p class="okline">Saving to <b class="folderName"></b> <span id="folderSynced" class="muted"></span></p>
+      <div class="row wrap">
+        <button id="syncFolder" class="btn small">Sync now</button>
+        <button id="restoreFolder" class="btn small">Restore from folder</button>
+        <button id="changeFolder" class="btn small">Change folder</button>
+        <button id="forgetFolder" class="btn small danger">Stop</button>
+      </div>
+      <p class="hint">Things you save while this panel is closed are copied over the next time you open it.</p>
+    </div>
+  </section>
+
+  <section id="sheet-privacy" class="sheet hidden">
+    <h2>Your files never leave your devices</h2>
+    <dl class="facts">
+      <dt>No account, no cloud, no analytics</dt>
+      <dd>Everything is stored in this browser on this computer, and in your folder if you choose one.</dd>
+      <dt>Phone sync goes device to device</dt>
+      <dd>Files travel directly between your phone and computer over an encrypted connection.</dd>
+      <dt>The relay only introduces the devices</dt>
+      <dd>It carries a short handshake, encrypted with a key that exists only in your QR code. It never sees your files, links or notes, and nothing is stored. You can run your own.</dd>
+      <dt>Page previews are opt-in</dt>
+      <dd>Only if you allow it does the extension visit a saved page to read its title and picture, straight from your computer.</dd>
+      <dt>Open source</dt>
+      <dd>Anyone can read every line.</dd>
+    </dl>
+  </section>
+
+  <section id="sheet-menu" class="sheet hidden">
+    <h2>More</h2>
+    <div class="col">
+      <button id="exportBtn" class="btn">Export a backup file</button>
+      <label class="btn">Import a backup file<input id="importInput" type="file" accept=".json,application/json" hidden></label>
+      <button id="permBtn" class="btn">Allow page previews and image saving</button>
+      <button id="clearBtn" class="btn danger">Delete everything</button>
+    </div>
+    <p id="usage" class="muted"></p>
+
+    <details class="settings" id="advanced">
+      <summary>Your own server (advanced)</summary>
+      <p class="hint">Phone sync works out of the box. Change these only if you run your own servers.
+        <a id="selfHostLink" href="https://localstash.vercel.app/self-hosting.html" target="_blank" rel="noopener">How to self-host</a></p>
+      <label>Phone app address<input id="setAppUrl" placeholder="https://localstash.vercel.app/app/" spellcheck="false"></label>
+      <label>Handshake relay (ntfy)<input id="setRelay" placeholder="https://ntfy.sh" spellcheck="false"></label>
+      <label>STUN server <small>leave empty to turn off</small><input id="setStun" placeholder="stun:stun.l.google.com:19302" spellcheck="false"></label>
+      <fieldset>
+        <legend>TURN server <small>optional, for strict networks</small></legend>
+        <input id="setTurnUrl" placeholder="turn:turn.example.com:3478" spellcheck="false" aria-label="TURN server address">
+        <div class="row">
+          <input id="setTurnUser" placeholder="Username" spellcheck="false" aria-label="TURN username">
+          <input id="setTurnPass" type="password" placeholder="Password" aria-label="TURN password">
+        </div>
+      </fieldset>
+      <div class="row">
+        <button id="saveSettings" class="btn small solid">Save settings</button>
+        <button id="resetSettings" class="btn small">Reset to defaults</button>
+      </div>
+      <p class="hint">Saving makes a new QR code, so scan it again on your phone.</p>
+    </details>
+
+    <h3>Shortcuts</h3>
+    <table class="keys">
+      <tr><td><kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>L</kbd></td><td>Open Local Stash</td></tr>
+      <tr><td><kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>S</kbd></td><td>Save the current tab</td></tr>
+      <tr><td><kbd>/</kbd> or <kbd>Ctrl</kbd> <kbd>K</kbd></td><td>Search</td></tr>
+      <tr><td><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd></td><td>Pick and open</td></tr>
+      <tr><td><kbd>Space</kbd></td><td>Preview</td></tr>
+      <tr><td><kbd>D</kbd> <kbd>Del</kbd></td><td>Download, delete</td></tr>
+      <tr><td><kbd>Ctrl</kbd> <kbd>V</kbd></td><td>Paste files, screenshots, links or text</td></tr>
+    </table>
+    <p class="muted">Change keys at chrome://extensions/shortcuts</p>
+  </section>
+
+  <!-- ============ the pocket ============ -->
+  <section id="drop" class="pocket">
+    <p class="pocket-hint"><span class="idle">Drop files, links or text in here, or paste with <kbd>Ctrl</kbd> <kbd>V</kbd></span><span class="over">Let go to stash it</span></p>
+    <div class="pocket-actions">
+      <button id="saveTabBtn" class="btn solid"><i data-icon="plus" data-size="16"></i>Save this tab</button>
+      <label class="btn"><i data-icon="clip" data-size="16"></i>Add files<input id="fileInput" type="file" multiple hidden></label>
+      <button id="noteBtn" class="btn"><i data-icon="note" data-size="16"></i>Note</button>
+    </div>
+  </section>
+
+  <div id="noteBox" class="notebox hidden">
+    <textarea id="noteText" rows="4" placeholder="Write a note or paste a link"></textarea>
+    <div class="row"><button id="noteSave" class="btn small solid">Save note</button><button id="noteCancel" class="btn small">Cancel</button><span class="muted">Ctrl Enter saves</span></div>
+  </div>
+
+  <div class="searchbox">
+    <i data-icon="search" data-size="16"></i>
+    <input id="search" type="search" placeholder="Search, or #tag" autocomplete="off" aria-label="Search">
+    <kbd class="slash">/</kbd>
+  </div>
+  <nav id="filters" class="filters" aria-label="Show">
+    <button data-f="all" class="on">All</button>
+    <button data-f="file">Files</button>
+    <button data-f="image">Images</button>
+    <button data-f="link">Links</button>
+    <button data-f="note">Notes</button>
+    <button data-f="pinned" aria-label="Pinned">Pinned</button>
+  </nav>
+
+  <ul id="list"></ul>
+  <div id="empty" class="empty hidden">
+    <p><b>Your stash is empty.</b></p>
+    <p>Drop something into the pocket above, press <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>S</kbd> to save this tab, or right-click anything on a page.</p>
+  </div>
+
+  <!-- preview -->
+  <div id="preview" class="preview hidden">
+    <div class="pv-bar">
+      <span id="pvTitle"></span>
+      <div class="row">
+        <button id="pvPrev" class="icon" title="Previous (←)" aria-label="Previous"><i data-icon="left"></i></button>
+        <button id="pvNext" class="icon" title="Next (→)" aria-label="Next"><i data-icon="right"></i></button>
+        <button id="pvDownload" class="btn small solid"><i data-icon="download" data-size="15"></i>Download</button>
+        <button id="pvOpen" class="btn small"><i data-icon="open" data-size="15"></i>Open</button>
+        <button id="pvClose" class="icon" title="Close (Esc)" aria-label="Close"><i data-icon="close"></i></button>
+      </div>
+    </div>
+    <div id="pvBody" class="pv-body"></div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

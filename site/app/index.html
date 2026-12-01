@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F5F3FF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14102A" media="(prefers-color-scheme: dark)">
+  <meta name="referrer" content="no-referrer">
+  <title>Local Stash</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/192.png">
+  <link rel="apple-touch-icon" href="icons/192.png">
+  <link rel="preload" href="../fonts/DMSans.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="icons/192.png" alt="">Local Stash</div>
+    <button id="menuBtn" class="icon" aria-label="Menu"><i data-icon="more" data-size="22"></i></button>
+  </header>
+
+  <div id="menu" class="sheet hidden">
+    <p class="small">Paired with <b id="pcName"></b></p>
+    <div class="row">
+      <button id="reconnectBtn" class="btn small">Reconnect</button>
+      <button id="unpairBtn" class="btn small danger">Unpair this phone</button>
+    </div>
+    <p class="muted">Files go straight between this phone and your computer. Nothing is uploaded to a cloud.</p>
+  </div>
+
+  <!-- not paired yet -->
+  <section id="welcome" class="hidden center">
+    <div class="tagqr"><i data-icon="phone" data-size="74"></i></div>
+    <h2>Scan to connect</h2>
+    <p>On your computer, open Local Stash, tap the phone icon, and scan the code with your camera.</p>
+    <p class="muted">No account. Your files travel directly between your devices.</p>
+  </section>
+
+  <!-- paired -->
+  <main id="main" class="hidden">
+    <div id="status" class="status"></div>
+
+    <section class="pocket" id="pocket">
+      <h2>Send to your computer</h2>
+      <label class="btn primary"><i data-icon="clip" data-size="18"></i>Choose photos or files<input id="sendFiles" type="file" multiple hidden></label>
+      <form id="textForm" class="row">
+        <input id="sendText" placeholder="Paste a link or type a note" autocomplete="off" aria-label="Link or note">
+        <button class="btn">Send</button>
+      </form>
+    </section>
+
+    <div id="transfers"></div>
+
+    <div class="searchbox"><i data-icon="search" data-size="18"></i><input id="search" type="search" placeholder="Search your stash" aria-label="Search"></div>
+    <nav id="filters" class="filters">
+      <button data-f="all" class="on">All</button>
+      <button data-f="file">Files</button>
+      <button data-f="image">Photos</button>
+      <button data-f="link">Links</button>
+      <button data-f="note">Notes</button>
+    </nav>
+    <ul id="list"></ul>
+    <p id="empty" class="muted center hidden">Nothing stashed yet. Anything you save on your computer shows up here.</p>
+  </main>
+
+  <div id="viewer" class="viewer hidden">
+    <div class="vbar">
+      <span id="vTitle"></span>
+      <div class="row"><button id="vSave" class="btn primary small">Save</button><button id="vClose" class="icon" aria-label="Close"><i data-icon="close" data-size="22"></i></button></div>
+    </div>
+    <div id="vBody" class="vbody"></div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
